@@ -6,11 +6,13 @@ A single-page, English-only homepage for a prop trading firm ("XYZ"): cinematic 
 
 | Path | What it is |
 |---|---|
-| `index.html` | **The full interactive site.** One self-contained file (runtime inlined). Open it in a browser or host it as-is. |
-| `static.html` | Pre-rendered snapshot with no JavaScript. Tabs, the platform switcher and Replay are done with plain CSS. Calculator and forms are not interactive here. Use only where scripts are blocked. |
-| `source/Main.dc.html` | Editable source in the Design-canvas (`.dc.html`) format. |
-| `source/support.js` | The runtime that `Main.dc.html` loads (`<script src="./support.js">`). Keep it next to the source file to open the source directly. |
-| `tools/chess-hero/` | Python generator for the chess hero CSS/HTML (`chess.py`) and the cropped piece images (`assets/`). Reference only. |
+| `index.html` | **The full interactive site, one self-contained file** (runtime inlined, no `support.js` needed). Works at any path, including `/Prop-Trading-Homepage/`. |
+| `static.html` | Pre-rendered snapshot with no JavaScript. Only for places where scripts are blocked. |
+| `tools/chess-hero/` | Generator for the chess hero (reference only). |
+
+### Why the inlined runtime is escaped (do not "tidy" it)
+
+The runtime re-fetches its own page and treats everything between the **first** `<x-dc` and the **last** `</x-dc>` as the page template. If the inlined runtime contains those literal strings, the template starts inside the runtime code and the browser prints the code as text on a blank page ("second copy of the runtime"). In this `index.html` every such token inside the runtime is written as `\x3c...` so only the real page markup matches. Do not un-escape it, and do not add a second runtime (`support.js`).
 
 ## Run locally
 
